@@ -1,0 +1,25 @@
+operations:
+  view:
+    - type: web
+      impl: index.html
+actions: actions
+web: web-src
+runtimeManifest:
+  packages:
+    agentic-how-to-launchpad:
+      license: Apache-2.0
+      actions:
+        get-all-presence:
+          function: actions/get-all-presence/index.js
+          web: 'yes'
+          runtime: nodejs:18
+          inputs:
+            SUPABASE_URL: $SUPABASE_URL
+            SUPABASE_SERVICE_ROLE_KEY: $SUPABASE_SERVICE_ROLE_KEY
+        get-page-metadata:
+          function: actions/get-page-metadata/index.js
+          web: 'yes'
+          runtime: nodejs:18
+hooks:
+  pre-app-run: node node_modules/@adobe/uix-guest/scripts/generate-metadata.js
+  pre-app-build: node node_modules/@adobe/uix-guest/scripts/generate-metadata.js
